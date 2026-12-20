@@ -3,396 +3,367 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Baithak — Offline Chat &amp; File Sharing | Official APK Download</title>
-<meta name="description" content="Baithak turns one Android phone into a local chat and file-sharing space. No internet, no account. Guests join with two QR codes and install nothing. Download the official Baithak Host APK.">
+<title>Baithak — Offline chat &amp; file sharing</title>
+<meta name="description" content="Baithak turns one Android phone into a local chat and file-sharing space. No internet, no account. Guests join with two QR codes and install nothing.">
 <link rel="icon" type="image/png" href="assets/icon.png">
 <meta property="og:title" content="Baithak — No internet? Baithak still works.">
 <meta property="og:description" content="Chat and share files with people nearby. One host phone, two QR codes, zero internet.">
 <meta property="og:image" content="assets/icon.png">
 <style>
   :root{
-    --bg:#050914; --bg2:#0a1128; --card:rgba(255,255,255,.055);
-    --line:rgba(255,255,255,.11); --text:#f2f6ff; --muted:#a7b4d4;
-    --blue:#2f7bff; --cyan:#22d3ee; --green:#34d399; --radius:22px;
+    --paper:#faf9f7; --ink:#17191d; --muted:#5c6068; --faint:#8a8f98;
+    --line:#e4e1da; --accent:#1d4ed8; --accent-dark:#1e40af;
   }
   *{box-sizing:border-box;margin:0;padding:0}
   html{scroll-behavior:smooth}
   body{
-    font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Nastaliq Urdu",sans-serif;
-    background:
-      radial-gradient(900px 520px at 85% -10%,rgba(47,123,255,.34),transparent 60%),
-      radial-gradient(760px 480px at -10% 22%,rgba(34,211,238,.20),transparent 60%),
-      radial-gradient(700px 500px at 60% 110%,rgba(52,211,153,.14),transparent 60%),
-      linear-gradient(180deg,var(--bg),var(--bg2) 55%,var(--bg));
-    color:var(--text); line-height:1.65; overflow-x:hidden;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,"Helvetica Neue",Arial,sans-serif;
+    background:var(--paper); color:var(--ink);
+    font-size:16.5px; line-height:1.65; -webkit-font-smoothing:antialiased;
   }
   a{color:inherit}
-  .wrap{max-width:1120px;margin:0 auto;padding:0 22px}
-  /* Nav */
-  nav{position:sticky;top:0;z-index:50;backdrop-filter:blur(16px);
-      background:rgba(5,9,20,.68);border-bottom:1px solid var(--line)}
-  .nav{display:flex;align-items:center;gap:14px;padding:13px 0}
-  .brand{display:flex;align-items:center;gap:11px;font-weight:800;font-size:1.22rem;text-decoration:none}
-  .brand img{width:40px;height:40px;border-radius:11px;box-shadow:0 8px 24px rgba(47,123,255,.45)}
-  .brand small{display:block;font-size:.68rem;font-weight:600;color:var(--muted);letter-spacing:.14em;text-transform:uppercase}
-  .nav-links{margin-left:auto;display:flex;gap:26px;align-items:center}
-  .nav-links a{color:var(--muted);text-decoration:none;font-weight:600;font-size:.95rem}
-  .nav-links a:hover{color:var(--text)}
-  .btn{display:inline-flex;align-items:center;gap:10px;border:0;cursor:pointer;
-       font:inherit;font-weight:800;text-decoration:none;border-radius:999px;
-       padding:14px 26px;transition:transform .18s,box-shadow .18s}
-  .btn-primary{background:linear-gradient(120deg,var(--blue),var(--cyan));color:#04101f;
-       box-shadow:0 14px 36px rgba(47,123,255,.42)}
-  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 20px 44px rgba(47,123,255,.55)}
-  .btn-ghost{background:var(--card);color:var(--text);border:1px solid var(--line)}
-  .btn-ghost:hover{transform:translateY(-2px)}
-  .btn-nav{padding:10px 20px}
+  .wrap{max-width:1060px;margin:0 auto;padding:0 24px}
+
+  /* Header */
+  header{border-bottom:1px solid var(--line)}
+  .nav{display:flex;align-items:center;gap:12px;height:64px}
+  .brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:650;font-size:17px;letter-spacing:-.01em}
+  .brand img{width:30px;height:30px;border-radius:7px}
+  .nav nav{margin-left:auto;display:flex;align-items:center;gap:28px}
+  .nav nav a{text-decoration:none;color:var(--muted);font-size:15px}
+  .nav nav a:hover{color:var(--ink)}
+  .nav .dl{color:#fff;background:var(--ink);padding:8px 16px;border-radius:8px;font-weight:600}
+  .nav .dl:hover{background:#000;color:#fff}
+
   /* Hero */
-  .hero{display:grid;grid-template-columns:1.12fr .88fr;gap:44px;align-items:center;padding:76px 0 64px}
-  .pill{display:inline-flex;gap:8px;align-items:center;background:var(--card);
-        border:1px solid var(--line);border-radius:999px;padding:6px 14px;
-        font-size:.84rem;font-weight:700;color:var(--cyan)}
-  .pill i{width:8px;height:8px;border-radius:50%;background:var(--green);
-          box-shadow:0 0 0 0 rgba(52,211,153,.6);animation:pulse 2s infinite}
-  @keyframes pulse{70%{box-shadow:0 0 0 9px rgba(52,211,153,0)}100%{box-shadow:0 0 0 0 rgba(52,211,153,0)}}
-  h1{font-size:clamp(2.5rem,5.6vw,4.15rem);line-height:1.08;letter-spacing:-.02em;margin:20px 0 6px}
-  h1 .grad{background:linear-gradient(100deg,var(--blue),var(--cyan),var(--green));
-           -webkit-background-clip:text;background-clip:text;color:transparent}
-  .urdu{font-size:1.28rem;color:var(--muted);margin-bottom:14px}
-  .lead{color:var(--muted);font-size:1.13rem;max-width:34rem}
-  .hero-cta{display:flex;gap:14px;flex-wrap:wrap;margin:30px 0 16px}
-  .meta{color:var(--muted);font-size:.9rem;display:flex;gap:16px;flex-wrap:wrap}
-  .meta b{color:var(--text)}
-  /* Phone mockup */
-  .phone-zone{position:relative;display:flex;justify-content:center}
-  .glow{position:absolute;inset:12% 8%;background:radial-gradient(circle,rgba(47,123,255,.4),transparent 65%);filter:blur(28px)}
-  .phone{position:relative;width:min(320px,84vw);aspect-ratio:9/18.6;background:#0b142e;
-         border:1px solid rgba(255,255,255,.2);border-radius:42px;padding:14px;
-         box-shadow:0 40px 90px rgba(0,0,0,.6);animation:float 6s ease-in-out infinite}
-  @keyframes float{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-13px) rotate(1deg)}}
-  .screen{height:100%;border-radius:31px;background:linear-gradient(180deg,#0e1a3d,#081026);
-          padding:22px 18px;display:flex;flex-direction:column;overflow:hidden}
-  .notch{width:96px;height:22px;background:#050914;border-radius:999px;margin:0 auto 16px}
-  .screen h3{font-size:1.3rem;text-align:center}
-  .screen .sub{text-align:center;color:var(--muted);font-size:.82rem;margin-bottom:16px}
-  .qr-card{background:#fff;color:#0b142e;border-radius:18px;padding:14px;text-align:center;margin-bottom:12px}
-  .qr{width:118px;height:118px;margin:0 auto 8px;border-radius:10px;
-      background:
-        conic-gradient(from 90deg at 22% 22%,#0b142e 90deg,transparent 0) 0 0/34px 34px,
-        conic-gradient(from 90deg at 78% 22%,#0b142e 90deg,transparent 0) 0 0/34px 34px,
-        repeating-conic-gradient(#0b142e 0% 25%,#fff 0% 50%) 0 0/17px 17px;
-      border:8px solid #fff;outline:2px solid #0b142e}
-  .qr-card b{font-size:.92rem}.qr-card span{display:block;font-size:.76rem;color:#52607f}
-  .people{display:flex;align-items:center;gap:9px;background:var(--card);border:1px solid var(--line);
-          border-radius:14px;padding:10px 13px;font-size:.86rem}
-  .avatars{display:flex}.avatars i{width:26px;height:26px;border-radius:50%;border:2px solid #0e1a3d;margin-left:-7px}
-  .avatars i:first-child{margin-left:0}
-  .bubble{position:absolute;background:rgba(13,24,54,.92);border:1px solid var(--line);
-          border-radius:16px;padding:10px 14px;font-size:.86rem;box-shadow:0 18px 40px rgba(0,0,0,.45);
-          backdrop-filter:blur(8px);animation:float 7s ease-in-out infinite}
-  .bubble small{display:block;color:var(--cyan);font-weight:800;font-size:.72rem}
-  .b1{top:9%;left:-4%}.b2{bottom:13%;right:-5%;animation-delay:-3s}
+  .hero{display:grid;grid-template-columns:1.05fr .95fr;gap:64px;align-items:center;padding:88px 0 80px}
+  .eyebrow{font-size:13px;font-weight:650;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin-bottom:18px}
+  h1{font-size:clamp(38px,5.2vw,56px);line-height:1.08;letter-spacing:-.025em;font-weight:700}
+  .urdu{margin-top:14px;font-size:19px;color:var(--muted)}
+  .lead{margin-top:20px;font-size:18px;color:var(--muted);max-width:30em}
+  .cta{display:flex;align-items:center;gap:20px;flex-wrap:wrap;margin-top:34px}
+  .btn{display:inline-block;background:var(--accent);color:#fff;text-decoration:none;
+       font-weight:650;font-size:16px;padding:13px 24px;border-radius:10px}
+  .btn:hover{background:var(--accent-dark)}
+  .cta .alt{color:var(--muted);text-decoration:none;font-weight:600;border-bottom:1px solid var(--line);padding-bottom:2px}
+  .cta .alt:hover{color:var(--ink)}
+  .facts{display:flex;gap:0;flex-wrap:wrap;margin-top:38px;border-top:1px solid var(--line)}
+  .facts div{padding:14px 28px 0 0;margin-right:28px}
+  .facts b{display:block;font-size:15px}
+  .facts span{font-size:13.5px;color:var(--faint)}
+
+  /* Phone */
+  .phone{justify-self:center;width:min(300px,86vw);background:#fff;border:1px solid #d8d5cd;
+         border-radius:38px;padding:12px;box-shadow:0 24px 48px rgba(23,25,29,.10)}
+  .screen{border:1px solid var(--line);border-radius:28px;padding:26px 20px 22px;background:#fff}
+  .screen .bar{width:64px;height:5px;border-radius:3px;background:#e7e4dc;margin:0 auto 24px}
+  .screen h3{font-size:18px;letter-spacing:-.01em;text-align:center}
+  .screen .sub{text-align:center;color:var(--muted);font-size:13.5px;margin:4px 0 20px}
+  .qr-row{display:flex;gap:14px}
+  .qr-box{flex:1;text-align:center}
+  .qr{aspect-ratio:1;border:1px solid var(--line);border-radius:12px;padding:10px;background:#fff}
+  .qr i{display:block;width:100%;height:100%;
+    background:
+      conic-gradient(from 90deg at 20% 20%,var(--ink) 90deg,transparent 0) 0 0/32% 32%,
+      conic-gradient(from 90deg at 80% 20%,var(--ink) 90deg,transparent 0) 0 0/32% 32%,
+      conic-gradient(from 90deg at 20% 80%,var(--ink) 90deg,transparent 0) 0 0/32% 32%,
+      repeating-conic-gradient(var(--ink) 0% 25%,#fff 0% 50%) 0 0/16.6% 16.6%}
+  .qr-box b{display:block;margin-top:10px;font-size:13.5px}
+  .qr-box span{font-size:12.5px;color:var(--faint)}
+  .people{margin-top:20px;padding-top:16px;border-top:1px solid var(--line);
+          display:flex;justify-content:space-between;font-size:13.5px;color:var(--muted)}
+  .people b{color:var(--ink)}
+  .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#16a34a;margin-right:7px}
+
   /* Sections */
-  section{padding:62px 0}
-  .kicker{color:var(--cyan);font-weight:800;letter-spacing:.16em;text-transform:uppercase;font-size:.8rem}
-  h2{font-size:clamp(1.8rem,3.6vw,2.55rem);letter-spacing:-.015em;margin:8px 0 12px}
-  .section-lead{color:var(--muted);max-width:42rem;margin-bottom:34px}
-  .grid{display:grid;gap:18px}
-  .steps{grid-template-columns:repeat(3,1fr)}
-  .features{grid-template-columns:repeat(3,1fr)}
-  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
-        padding:26px;backdrop-filter:blur(10px);transition:transform .2s,border-color .2s}
-  .card:hover{transform:translateY(-4px);border-color:rgba(34,211,238,.45)}
-  .num{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font-weight:900;
-       background:linear-gradient(135deg,var(--blue),var(--cyan));color:#04101f;margin-bottom:15px}
-  .icon{font-size:1.65rem;margin-bottom:12px}
-  .card h3{margin-bottom:7px;font-size:1.12rem}
-  .card p{color:var(--muted);font-size:.96rem}
-  .reveal{opacity:0;transform:translateY(24px);transition:opacity .65s,transform .65s}
-  .reveal.in{opacity:1;transform:none}
+  section{padding:72px 0;border-top:1px solid var(--line)}
+  .label{font-size:13px;font-weight:650;letter-spacing:.08em;text-transform:uppercase;color:var(--faint);margin-bottom:12px}
+  h2{font-size:clamp(26px,3.4vw,34px);letter-spacing:-.02em;line-height:1.15;font-weight:700}
+  .intro{color:var(--muted);margin-top:12px;max-width:38em}
+
+  .steps{margin-top:44px;display:grid;grid-template-columns:repeat(3,1fr);gap:40px}
+  .step .n{font-size:14px;font-weight:700;color:var(--accent);margin-bottom:12px}
+  .step h3{font-size:17px;margin-bottom:8px}
+  .step p{color:var(--muted);font-size:15.5px}
+
+  .features{margin-top:40px;display:grid;grid-template-columns:1fr 1fr;column-gap:64px}
+  .feature{padding:22px 0;border-top:1px solid var(--line)}
+  .feature h3{font-size:16.5px;margin-bottom:5px}
+  .feature p{color:var(--muted);font-size:15.5px}
+
   /* Download */
-  .download-card{display:grid;grid-template-columns:auto 1fr auto;gap:26px;align-items:center;
-    background:linear-gradient(130deg,rgba(47,123,255,.2),rgba(34,211,238,.1) 55%,rgba(52,211,153,.14));
-    border:1px solid rgba(34,211,238,.35);border-radius:28px;padding:32px}
-  .download-card img{width:96px;height:96px;border-radius:24px;box-shadow:0 18px 42px rgba(0,0,0,.45)}
-  .badges{display:flex;gap:9px;flex-wrap:wrap;margin:10px 0}
-  .badge{background:rgba(5,9,20,.5);border:1px solid var(--line);border-radius:999px;
-         padding:4px 12px;font-size:.82rem;font-weight:700;color:var(--muted)}
-  .badge b{color:var(--text)}
-  .checksum{margin-top:16px;background:rgba(5,9,20,.55);border:1px solid var(--line);
-            border-radius:14px;padding:13px 16px;font-size:.84rem;color:var(--muted);
-            display:flex;gap:12px;align-items:center;flex-wrap:wrap}
-  .checksum code{word-break:break-all;color:var(--cyan);font-size:.78rem;flex:1;min-width:220px}
-  .copy{background:var(--card);color:var(--text);border:1px solid var(--line);
-        border-radius:999px;padding:7px 15px;font:inherit;font-weight:700;cursor:pointer}
-  .note{color:var(--muted);font-size:.92rem;margin-top:14px}
-  /* Install + FAQ */
-  .two{grid-template-columns:1fr 1fr}
-  ol.install{list-style:none;counter-reset:step}
-  ol.install li{counter-increment:step;display:flex;gap:15px;padding:13px 0;border-bottom:1px solid var(--line)}
+  .download{margin-top:40px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:30px}
+  .download-top{display:flex;align-items:center;gap:22px;flex-wrap:wrap}
+  .download-top img{width:64px;height:64px;border-radius:14px}
+  .download-top h3{font-size:20px;letter-spacing:-.01em}
+  .download-top p{color:var(--muted);font-size:14.5px}
+  .download-top .btn{margin-left:auto}
+  .specs{display:flex;flex-wrap:wrap;gap:10px 36px;margin-top:24px;padding-top:20px;border-top:1px solid var(--line);font-size:14px}
+  .specs span{color:var(--faint)} .specs b{color:var(--ink);font-weight:600}
+  .sha{margin-top:18px;font-size:13.5px;color:var(--muted);display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+  .sha code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.5px;
+            color:var(--ink);word-break:break-all}
+  .copy{font:inherit;font-size:13px;font-weight:600;background:none;border:1px solid var(--line);
+        border-radius:7px;padding:5px 12px;cursor:pointer;color:var(--muted)}
+  .copy:hover{color:var(--ink);border-color:#cfccc2}
+  .note{margin-top:16px;color:var(--muted);font-size:14.5px}
+
+  .cols{display:grid;grid-template-columns:1fr 1fr;gap:64px}
+  ol.install{list-style:none;counter-reset:s;margin-top:8px}
+  ol.install li{counter-increment:s;display:flex;gap:16px;padding:14px 0;border-bottom:1px solid var(--line)}
   ol.install li:last-child{border-bottom:0}
-  ol.install li::before{content:counter(step);flex:0 0 32px;width:32px;height:32px;border-radius:50%;
-    display:grid;place-items:center;font-weight:900;background:var(--card);
-    border:1px solid var(--line);color:var(--cyan)}
-  ol.install p{color:var(--muted)} ol.install b{color:var(--text)}
-  details{background:var(--card);border:1px solid var(--line);border-radius:16px;
-          padding:17px 20px;margin-bottom:12px}
-  summary{cursor:pointer;font-weight:800}
-  details p{color:var(--muted);margin-top:9px;font-size:.96rem}
-  .changelog li{color:var(--muted);margin:0 0 8px 20px}
-  .changelog b{color:var(--text)}
-  footer{border-top:1px solid var(--line);padding:38px 0 48px;color:var(--muted);font-size:.93rem}
-  .foot{display:flex;gap:20px;flex-wrap:wrap;align-items:center}
-  .foot a{color:var(--muted);font-weight:700}
-  @media(max-width:900px){
-    .hero{grid-template-columns:1fr;padding-top:48px}
-    .steps,.features,.two{grid-template-columns:1fr}
-    .download-card{grid-template-columns:1fr;text-align:left}
-    .nav-links a:not(.btn){display:none}
-    .b1{left:0}.b2{right:0}
+  ol.install li::before{content:counter(s);flex:0 0 24px;height:24px;border:1px solid var(--line);
+    border-radius:50%;display:grid;place-items:center;font-size:12.5px;font-weight:700;color:var(--muted);margin-top:2px}
+  ol.install p{color:var(--muted);font-size:15.5px} ol.install b{color:var(--ink)}
+  .notes{list-style:none;margin-top:8px}
+  .notes li{padding:14px 0;border-bottom:1px solid var(--line);color:var(--muted);font-size:15.5px}
+  .notes li:last-child{border-bottom:0}
+  .notes b{color:var(--ink)}
+
+  details{border-bottom:1px solid var(--line)}
+  details:first-of-type{border-top:1px solid var(--line);margin-top:36px}
+  summary{cursor:pointer;font-weight:650;font-size:16.5px;padding:18px 0;list-style:none;
+          display:flex;justify-content:space-between;align-items:center}
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"+";color:var(--faint);font-size:20px;font-weight:400}
+  details[open] summary::after{content:"–"}
+  details p{color:var(--muted);padding:0 0 20px;max-width:44em;font-size:15.5px}
+
+  footer{border-top:1px solid var(--line);padding:36px 0 44px}
+  .foot{display:flex;gap:16px;align-items:center;flex-wrap:wrap;color:var(--muted);font-size:14.5px}
+  .foot .brand{font-size:15px}
+  .foot nav{margin-left:auto;display:flex;gap:24px}
+  .foot a{text-decoration:none;color:var(--muted)} .foot a:hover{color:var(--ink)}
+  .legal{margin-top:18px;color:var(--faint);font-size:13px}
+
+  @media(max-width:860px){
+    .hero{grid-template-columns:1fr;gap:48px;padding:56px 0}
+    .steps,.features,.cols{grid-template-columns:1fr}
+    .steps{gap:28px} .cols{gap:44px}
+    .nav nav a:not(.dl){display:none}
+    .download-top .btn{margin-left:0}
+    section{padding:52px 0}
   }
-  @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 
-<nav>
+<header>
   <div class="wrap nav">
-    <a class="brand" href="#top">
-      <img src="assets/icon.png" alt="Baithak logo">
-      <span>Baithak<small>Offline chat &amp; share</small></span>
-    </a>
-    <div class="nav-links">
+    <a class="brand" href="#top"><img src="assets/icon.png" alt="">Baithak</a>
+    <nav>
       <a href="#how">How it works</a>
       <a href="#features">Features</a>
       <a href="#faq">FAQ</a>
-      <a class="btn btn-primary btn-nav" data-download href="downloads/BaithakHost-v0.2.0.apk" download>Download APK</a>
-    </div>
-  </div>
-</nav>
-
-<header class="wrap hero" id="top">
-  <div>
-    <span class="pill"><i></i> Official Baithak Host for Android</span>
-    <h1>No internet?<br><span class="grad">Baithak still works.</span></h1>
-    <p class="urdu" lang="ur" dir="rtl" style="text-align:left">انٹرنیٹ نہیں ہے؟ بیٹھک پھر بھی چلے گی۔</p>
-    <p class="lead">Baithak turns one Android phone into a private chat and file-sharing
-      space for the people around you. Tap Start, show two QR codes, and everyone
-      nearby can chat and share files — no internet, no account, and guests
-      install nothing.</p>
-    <div class="hero-cta">
-      <a class="btn btn-primary" data-download href="downloads/BaithakHost-v0.2.0.apk" download>
-        ⬇ Download Baithak Host <span data-version>v0.2.0</span>
-      </a>
-      <a class="btn btn-ghost" href="#how">See how it works</a>
-    </div>
-    <div class="meta">
-      <span>📦 <b data-size>513 KB</b></span>
-      <span>🤖 Android <b>8.0+</b></span>
-      <span>🚫 No ads · No account</span>
-      <span>👥 Guests join by QR</span>
-    </div>
-  </div>
-
-  <div class="phone-zone" aria-hidden="true">
-    <div class="glow"></div>
-    <div class="bubble b1"><small>ALI · GROUP CHAT</small>Notes bhej do 📚</div>
-    <div class="phone">
-      <div class="screen">
-        <div class="notch"></div>
-        <h3>Baithak is running</h3>
-        <p class="sub">Ask everyone to scan both codes</p>
-        <div class="qr-card"><div class="qr"></div><b>1 · Join Wi-Fi</b><span>Scan with camera</span></div>
-        <div class="qr-card"><div class="qr"></div><b>2 · Open Baithak</b><span>Opens in browser</span></div>
-        <div class="people">
-          <span class="avatars">
-            <i style="background:#2f7bff"></i><i style="background:#22d3ee"></i>
-            <i style="background:#34d399"></i><i style="background:#f59e0b"></i>
-          </span>
-          <span><b>4 people</b> connected</span>
-        </div>
-      </div>
-    </div>
-    <div class="bubble b2"><small>FILE SHARED</small>lecture-notes.pdf · 2.4 MB</div>
+      <a class="dl" data-download href="downloads/BaithakHost-v0.2.0.apk" download>Download</a>
+    </nav>
   </div>
 </header>
 
-<section id="how" class="wrap reveal">
-  <p class="kicker">How it works</p>
-  <h2>One host. Two QR codes. Everyone's in.</h2>
-  <p class="section-lead">Only the host installs the app. Everyone else — Android,
-    iPhone, or laptop — joins from their browser.</p>
-  <div class="grid steps">
-    <article class="card">
-      <div class="num">1</div>
-      <h3>Host taps Start</h3>
-      <p>One person opens Baithak Host and taps <b>Start Baithak</b>. The phone
-        creates its own local Wi-Fi hotspot and chat room. No internet needed.</p>
-    </article>
-    <article class="card">
-      <div class="num">2</div>
-      <h3>Guests scan QR 1</h3>
-      <p>Friends scan the first QR code to join the Baithak Wi-Fi. If the phone
-        says “No internet”, tap <b>Keep connection</b> — that's normal.</p>
-    </article>
-    <article class="card">
-      <div class="num">3</div>
-      <h3>Guests scan QR 2</h3>
-      <p>The second QR code opens Baithak in their browser. They enter a name
-        and start chatting and sharing files instantly.</p>
-    </article>
-  </div>
-</section>
-
-<section id="features" class="wrap reveal">
-  <p class="kicker">Features</p>
-  <h2>Built for hostels, classrooms &amp; everywhere Wi-Fi fails</h2>
-  <p class="section-lead">Fast local sharing without mobile data, and privacy by
-    design — conversations stay between the people in the room.</p>
-  <div class="grid features">
-    <article class="card"><div class="icon">💬</div><h3>Group &amp; private chat</h3>
-      <p>Talk with everyone in the Baithak, or message one person privately.</p></article>
-    <article class="card"><div class="icon">📁</div><h3>Share big files fast</h3>
-      <p>Photos, notes and files up to 500 MB move over local Wi-Fi — quick and free.</p></article>
-    <article class="card"><div class="icon">📷</div><h3>QR-code joining</h3>
-      <p>No IP addresses, no passwords to type, no technical knowledge needed.</p></article>
-    <article class="card"><div class="icon">🔒</div><h3>Private by design</h3>
-      <p>No servers, no cloud, no account, no tracking. Nothing leaves the local hotspot.</p></article>
-    <article class="card"><div class="icon">👥</div><h3>See who's online</h3>
-      <p>The host sees how many people are connected, right in the app and notification.</p></article>
-    <article class="card"><div class="icon">🧹</div><h3>Host stays in control</h3>
-      <p>Stop anytime, delete shared files, or auto-delete them when the session ends.</p></article>
-  </div>
-</section>
-
-<section id="download" class="wrap reveal">
-  <p class="kicker">Official download</p>
-  <h2>Get Baithak Host</h2>
-  <p class="section-lead">This is the official download page. Only download Baithak
-    APKs from here, and check the SHA-256 fingerprint below if you want to verify
-    your file is genuine.</p>
-
-  <div class="download-card">
-    <img src="assets/icon.png" alt="Baithak Host app icon">
+<main class="wrap" id="top">
+  <div class="hero">
     <div>
-      <h3 style="font-size:1.45rem">Baithak Host <span data-version>v0.2.0</span></h3>
-      <div class="badges">
-        <span class="badge">Size <b data-size>513 KB</b></span>
-        <span class="badge">Android <b>8.0 or newer</b></span>
-        <span class="badge">Package <b>com.baithak.host</b></span>
-        <span class="badge">Released <b data-date>18 Dec 2026</b></span>
+      <p class="eyebrow">Baithak Host for Android</p>
+      <h1>No internet?<br>Baithak still works.</h1>
+      <p class="urdu" lang="ur" dir="rtl" style="text-align:left">انٹرنیٹ نہیں ہے؟ بیٹھک پھر بھی چلے گی۔</p>
+      <p class="lead">Baithak turns one Android phone into a private chat and
+        file-sharing space for the people around you. Tap Start, show two QR
+        codes, and everyone nearby can join — no internet, no account, and
+        guests install nothing.</p>
+      <div class="cta">
+        <a class="btn" data-download href="downloads/BaithakHost-v0.2.0.apk" download>Download for Android</a>
+        <a class="alt" href="#how">How it works</a>
       </div>
-      <p style="color:var(--muted)">One-tap local hotspot, two QR codes, in-app host
-        chat, group &amp; private messaging, and file sharing for everyone nearby.</p>
-      <div class="checksum">
-        <span><b>SHA-256</b></span>
+      <div class="facts">
+        <div><b data-version>v0.2.0</b><span>Latest version</span></div>
+        <div><b data-size>513 KB</b><span>Download size</span></div>
+        <div><b>Android 8.0+</b><span>Required</span></div>
+        <div><b>Free</b><span>No ads, no account</span></div>
+      </div>
+    </div>
+
+    <div class="phone" aria-hidden="true">
+      <div class="screen">
+        <div class="bar"></div>
+        <h3>Baithak is running</h3>
+        <p class="sub">Ask everyone to scan both codes</p>
+        <div class="qr-row">
+          <div class="qr-box"><div class="qr"><i></i></div><b>1 · Join Wi-Fi</b><span>Scan with camera</span></div>
+          <div class="qr-box"><div class="qr"><i></i></div><b>2 · Open Baithak</b><span>Opens in browser</span></div>
+        </div>
+        <div class="people"><span><span class="dot"></span>Hosting</span><span><b>4 people</b> connected</span></div>
+      </div>
+    </div>
+  </div>
+
+  <section id="how">
+    <p class="label">How it works</p>
+    <h2>One host. Two QR codes. Everyone's in.</h2>
+    <p class="intro">Only the host installs the app. Everyone else — Android,
+      iPhone, or laptop — joins from their browser.</p>
+    <div class="steps">
+      <div class="step">
+        <p class="n">01</p>
+        <h3>Host taps Start</h3>
+        <p>One person opens Baithak Host and taps <b>Start Baithak</b>. The phone
+          creates its own local Wi-Fi hotspot and chat room. No internet needed.</p>
+      </div>
+      <div class="step">
+        <p class="n">02</p>
+        <h3>Guests scan QR 1</h3>
+        <p>Friends scan the first QR code to join the Baithak Wi-Fi. If the phone
+          says “No internet”, tap <b>Keep connection</b> — that's normal.</p>
+      </div>
+      <div class="step">
+        <p class="n">03</p>
+        <h3>Guests scan QR 2</h3>
+        <p>The second QR code opens Baithak in their browser. They enter a name
+          and start chatting and sharing files.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="features">
+    <p class="label">Features</p>
+    <h2>Made for hostels, classrooms, and everywhere Wi-Fi fails</h2>
+    <div class="features">
+      <div class="feature"><h3>Group and private chat</h3>
+        <p>Talk with everyone in the Baithak, or message one person privately.</p></div>
+      <div class="feature"><h3>Share big files, fast</h3>
+        <p>Photos, notes and files up to 500 MB move over local Wi-Fi — quick and free.</p></div>
+      <div class="feature"><h3>Join by QR code</h3>
+        <p>No IP addresses, no passwords to type, no technical knowledge needed.</p></div>
+      <div class="feature"><h3>Private by design</h3>
+        <p>No servers, no cloud, no account, no tracking. Nothing leaves the local hotspot.</p></div>
+      <div class="feature"><h3>See who's online</h3>
+        <p>The host sees how many people are connected, in the app and in the notification.</p></div>
+      <div class="feature"><h3>Host stays in control</h3>
+        <p>Stop anytime, delete shared files, or auto-delete them when the session ends.</p></div>
+    </div>
+  </section>
+
+  <section id="download">
+    <p class="label">Download</p>
+    <h2>Get Baithak Host</h2>
+    <p class="intro">This is the official download page. Only download Baithak
+      APKs from here, and compare the SHA-256 fingerprint below if you want to
+      verify your file is genuine.</p>
+
+    <div class="download">
+      <div class="download-top">
+        <img src="assets/icon.png" alt="Baithak Host app icon">
+        <div>
+          <h3>Baithak Host <span data-version>v0.2.0</span></h3>
+          <p>For the person hosting. Guests join by QR code and install nothing.</p>
+        </div>
+        <a class="btn" data-download href="downloads/BaithakHost-v0.2.0.apk" download>Download APK</a>
+      </div>
+      <div class="specs">
+        <div><span>Size</span> <b data-size>513 KB</b></div>
+        <div><span>Android</span> <b>8.0 or newer</b></div>
+        <div><span>Package</span> <b>com.baithak.host</b></div>
+        <div><span>Released</span> <b data-date>18 Dec 2026</b></div>
+      </div>
+      <div class="sha">
+        <span>SHA-256</span>
         <code data-sha>7d432b7c4705942b404da34ba7fbd950c405eb1585541066a7da780fb1e1a02f</code>
         <button class="copy" id="copySha" type="button">Copy</button>
       </div>
     </div>
-    <a class="btn btn-primary" data-download href="downloads/BaithakHost-v0.2.0.apk" download>
-      ⬇ Download APK
-    </a>
-  </div>
-  <p class="note">Guests don't need this download — only the person hosting installs
-    Baithak Host. Everyone else joins by QR code in their browser.</p>
-</section>
+  </section>
 
-<section class="wrap reveal">
-  <div class="grid two">
-    <article class="card">
-      <p class="kicker">Install guide</p>
-      <h2 style="font-size:1.55rem">Installing the APK</h2>
-      <ol class="install">
-        <li><p><b>Download</b> the APK above on your Android phone.</p></li>
-        <li><p><b>Open the file.</b> If Android asks, allow installs from your
-          browser (“Install unknown apps”) — this is normal for apps downloaded
-          outside the Play Store.</p></li>
-        <li><p><b>Tap Install.</b> If Play Protect shows a warning, tap
-          <b>More details → Install anyway</b>.</p></li>
-        <li><p><b>Open Baithak Host</b>, tap Start Baithak, and allow the
-          Nearby Wi-Fi permission.</p></li>
-        <li><p><b>Show the QR codes</b> to your friends. That's it — you're hosting.</p></li>
-      </ol>
-    </article>
+  <section>
+    <div class="cols">
+      <div>
+        <p class="label">Install</p>
+        <h2 style="font-size:24px">Installing the APK</h2>
+        <ol class="install">
+          <li><p><b>Download</b> the APK above on your Android phone.</p></li>
+          <li><p><b>Open the file.</b> If Android asks, allow installs from your
+            browser (“Install unknown apps”) — normal for apps downloaded
+            outside the Play Store.</p></li>
+          <li><p><b>Tap Install.</b> If Play Protect shows a warning, tap
+            <b>More details → Install anyway</b>.</p></li>
+          <li><p><b>Open Baithak Host</b>, tap Start Baithak, and allow the
+            Nearby Wi-Fi permission.</p></li>
+          <li><p><b>Show the QR codes</b> to your friends. You're hosting.</p></li>
+        </ol>
+      </div>
+      <div>
+        <p class="label">Release notes</p>
+        <h2 style="font-size:24px">What's new</h2>
+        <ul class="notes">
+          <li><b>v0.2.0</b> — Updated for Android 16, with edge-to-edge design
+            and back-gesture fixes.</li>
+          <li><b>v0.1.1</b> — Host chat opens inside the app, fixing
+            “No browser found” on some phones.</li>
+          <li><b>v0.1.0</b> — First release: one-tap hotspot, two QR codes,
+            group and private chat, file sharing.</li>
+        </ul>
+        <p class="note">Coming later: a Windows host, so a laptop can host a Baithak too.</p>
+      </div>
+    </div>
+  </section>
 
-    <article class="card changelog">
-      <p class="kicker">What's new</p>
-      <h2 style="font-size:1.55rem">Release notes</h2>
-      <ul>
-        <li><b>v0.2.0</b> — Updated for Android 16, smoother edge-to-edge design
-          and back-gesture handling.</li>
-        <li><b>v0.1.1</b> — Host chat now opens inside the app, fixing
-          “No browser found” on some phones.</li>
-        <li><b>v0.1.0</b> — First release: one-tap hotspot, two QR codes, group
-          &amp; private chat, file sharing, manual-hotspot fallback.</li>
-      </ul>
-      <p class="note">Coming later: Windows host, so a laptop can host a Baithak too.</p>
-    </article>
-  </div>
-</section>
+  <section id="faq">
+    <p class="label">FAQ</p>
+    <h2>Questions, answered</h2>
 
-<section id="faq" class="wrap reveal">
-  <p class="kicker">FAQ</p>
-  <h2>Questions, answered</h2>
-  <p class="section-lead"></p>
-  <details>
-    <summary>Does Baithak need internet?</summary>
-    <p>No. The host phone creates a local Wi-Fi hotspot with no internet, and
-      everything — chat and files — stays inside that local network. You only
-      need internet once, to download this APK.</p>
-  </details>
-  <details>
-    <summary>Do my friends need to install anything?</summary>
-    <p>No. Only the host installs Baithak Host. Guests scan QR 1 to join the
-      Wi-Fi and QR 2 to open Baithak in their browser — Android, iPhone, and
-      laptops all work as guests.</p>
-  </details>
-  <details>
-    <summary>My phone says “No internet” after joining. Is that a problem?</summary>
-    <p>That's expected — the Baithak Wi-Fi has no internet on purpose. Tap
-      <b>Keep connection</b> / <b>Connect anyway</b> so the phone stays on it,
-      then scan QR 2.</p>
-  </details>
-  <details>
-    <summary>Can an iPhone host a Baithak?</summary>
-    <p>iPhones can join as guests, but Apple doesn't let apps create a hotspot,
-      so hosting needs an Android phone (Windows hosting is planned).</p>
-  </details>
-  <details>
-    <summary>Is my chat private?</summary>
-    <p>Messages and files travel only between devices on the host's local
-      hotspot. There are no Baithak servers, accounts, ads, or tracking. Still,
-      only host or join sessions with people you trust.</p>
-  </details>
-  <details>
-    <summary>Why does Android warn me when installing?</summary>
-    <p>Because the APK is downloaded from this website instead of the Play
-      Store. Download only from this official page and compare the SHA-256
-      fingerprint in the download section to verify your file.</p>
-  </details>
-</section>
+    <details>
+      <summary>Does Baithak need internet?</summary>
+      <p>No. The host phone creates a local Wi-Fi hotspot with no internet, and
+        everything — chat and files — stays inside that local network. You only
+        need internet once, to download this APK.</p>
+    </details>
+    <details>
+      <summary>Do my friends need to install anything?</summary>
+      <p>No. Only the host installs Baithak Host. Guests scan QR 1 to join the
+        Wi-Fi and QR 2 to open Baithak in their browser — Android, iPhone, and
+        laptops all work as guests.</p>
+    </details>
+    <details>
+      <summary>My phone says “No internet” after joining. Is that a problem?</summary>
+      <p>That's expected — the Baithak Wi-Fi has no internet on purpose. Tap
+        <b>Keep connection</b> / <b>Connect anyway</b> so the phone stays on it,
+        then scan QR 2.</p>
+    </details>
+    <details>
+      <summary>Can an iPhone host a Baithak?</summary>
+      <p>iPhones can join as guests, but Apple doesn't let apps create a hotspot,
+        so hosting needs an Android phone. Windows hosting is planned.</p>
+    </details>
+    <details>
+      <summary>Is my chat private?</summary>
+      <p>Messages and files travel only between devices on the host's local
+        hotspot. There are no Baithak servers, accounts, ads, or tracking. Still,
+        only host or join sessions with people you trust.</p>
+    </details>
+    <details>
+      <summary>Why does Android warn me when installing?</summary>
+      <p>Because the APK is downloaded from this website instead of the Play
+        Store. Download only from this official page and compare the SHA-256
+        fingerprint in the download section to verify your file.</p>
+    </details>
+  </section>
+</main>
 
 <footer>
-  <div class="wrap foot">
-    <a class="brand" href="#top" style="font-size:1.05rem">
-      <img src="assets/icon.png" alt="" style="width:32px;height:32px">
-      <span>Baithak</span>
-    </a>
-    <span>No internet? Baithak still works.</span>
-    <span style="margin-left:auto">
-      <a href="privacy.html">Privacy</a> ·
-      <a href="https://github.com/owais-env/Baithak-Chat" target="_blank" rel="noopener">GitHub</a>
-    </span>
-  </div>
-  <div class="wrap" style="margin-top:14px">
-    Baithak is an offline chat &amp; file-sharing project. Android is a trademark
-    of Google LLC. This site is not affiliated with Google.
+  <div class="wrap">
+    <div class="foot">
+      <a class="brand" href="#top"><img src="assets/icon.png" alt="">Baithak</a>
+      <span>No internet? Baithak still works.</span>
+      <nav>
+        <a href="privacy.html">Privacy</a>
+        <a href="https://github.com/owais-env/Baithak-Chat">GitHub</a>
+      </nav>
+    </div>
+    <p class="legal">Baithak is an offline chat and file-sharing project.
+      Android is a trademark of Google LLC. This site is not affiliated with Google.</p>
   </div>
 </footer>
 
 <script>
-  // ---- Release config: update these four values for each new APK ----
+  // ---- Release config: update these values for each new APK ----
   const RELEASE = {
     version: "v0.2.0",
     file: "downloads/BaithakHost-v0.2.0.apk",
@@ -409,17 +380,12 @@
   document.getElementById("copySha").addEventListener("click", async (e) => {
     try {
       await navigator.clipboard.writeText(RELEASE.sha256);
-      e.target.textContent = "Copied ✓";
+      e.target.textContent = "Copied";
       setTimeout(() => e.target.textContent = "Copy", 1800);
     } catch (_) {
       e.target.textContent = "Select & copy";
     }
   });
-
-  const io = new IntersectionObserver(entries => {
-    entries.forEach(en => { if (en.isIntersecting) en.target.classList.add("in"); });
-  }, { threshold: 0.12 });
-  document.querySelectorAll(".reveal").forEach(el => io.observe(el));
 </script>
 </body>
 </html>
